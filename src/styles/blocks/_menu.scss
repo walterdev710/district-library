@@ -1,6 +1,7 @@
 // Main menu. Desktop: one row, items separated by vertical lines, submenus
-// drop down on hover or keyboard focus. Tablet and phone: a panel opened by
-// the burger button, submenus open with their toggle button.
+// drop down when the pointer enters the item or the toggle is used
+// (menu.js sets .menu__item--open). Tablet and phone: a panel opened by the
+// burger button, submenus open with their toggle button.
 
 .menu {
   &__list {
@@ -116,14 +117,6 @@
     line-height: 1.4rem;
     text-align: center;
     font-variant-numeric: lining-nums;
-  }
-
-  // Desktop only: open submenus on hover and keyboard focus too.
-  @include respond-from("tablet") {
-    &__item--parent:hover &__submenu,
-    &__item--parent:focus-within &__submenu {
-      display: block;
-    }
   }
 
   // Tablet and phone: the menu becomes a panel under the bar.

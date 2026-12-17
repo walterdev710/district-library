@@ -90,6 +90,7 @@ export function startApp({ doc, win, api, storage }) {
   const view = doc.querySelector('[data-view]');
   const scroller = doc.querySelector('[data-scroll]');
   const crumbs = doc.querySelector('[data-breadcrumbs]');
+  const slider = doc.querySelector('[data-slider]');
   const loans = createLoanStore(storage);
   const menu = initMenu(doc.querySelector('[data-header]'), doc);
   const updateCount = () => menu.setLoanCount(loans.count());
@@ -145,6 +146,8 @@ export function startApp({ doc, win, api, storage }) {
     const id = navigation;
     menu.close();
     menu.setActive(route.section);
+    // Full-height slider on Home only; a slim band on the other pages.
+    slider.classList.toggle('slider--slim', route.path !== '/');
     renderBreadcrumbs(crumbs, trailFor(route));
     doc.title = `${route.title} · ${SITE}`;
     view.setAttribute('aria-busy', 'true');

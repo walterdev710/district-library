@@ -1,4 +1,6 @@
 // Image slider in the top block. Slides are stacked and cross-fade.
+// Full height on the home page; a slim band (.slider--slim) on every other
+// page, so the fixed top block leaves more room for the content.
 
 .slider {
   position: relative;
@@ -7,6 +9,7 @@
   overflow: hidden;
   background: $night;
   color: $card;
+  transition: height 0.3s ease;
 
   @include respond-to("phone") {
     height: clamp(6rem, 17vh, 8.5rem);
@@ -200,5 +203,55 @@
 
     height: 100%;
     font-size: $step-2;
+  }
+
+  // Slim band for every page but Home.
+  &--slim {
+    height: 7.5rem;
+
+    @include respond-to("phone") {
+      height: 5rem;
+    }
+
+    @include short-screen {
+      height: 3.5rem;
+    }
+  }
+
+  &--slim &__title {
+    font-size: $step-2;
+
+    @include respond-to("phone") {
+      font-size: $step-0;
+    }
+  }
+
+  // Low band: keep the dots and Pause clear of the Next arrow.
+  &--slim &__controls {
+    right: 3.5rem;
+    bottom: $space-1;
+  }
+
+  &--slim &__text {
+    display: none;
+  }
+
+  // No room for the link beside the controls; Home keeps it.
+  &--slim &__link {
+    @include respond-to("phone") {
+      display: none;
+    }
+
+    @include short-screen {
+      display: none;
+    }
+  }
+
+  &--slim &__arrow {
+    @include short-screen {
+      width: 2rem;
+      height: 2rem;
+      font-size: $step-1;
+    }
   }
 }

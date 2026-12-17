@@ -72,6 +72,84 @@ describe('initMenu', () => {
     expect(document.activeElement).toBe(document.body);
   });
 
+  describe('desktop pointer and toggle (regression: a click must really close it)', () => {
+    const pointer = (el, type, pointerType = 'mouse') =>
+      el.dispatchEvent(Object.assign(new Event(type), { pointerType }));
+    const shown = (toggle) => toggle.closest('.menu__item').classList.contains('menu__item--open');
+    const expanded = (toggle) => toggle.getAttribute('aria-expanded');
+
+    test('a mouse over the item opens the submenu; leaving closes it', () => {
+      const { toggles } = setup();
+      const item = toggles[1].closest('.menu__item');
+      pointer(item, 'pointerenter');
+      expect(shown(toggles[1])).toBe(true);
+      expect(expanded(toggles[1])).toBe('true');
+      pointer(item, 'pointerleave');
+      expect(shown(toggles[1])).toBe(false);
+      expect(expanded(toggles[1])).toBe('false');
+    });
+
+    test('the toggle closes and reopens it while the pointer stays over the item', () => {
+      const { toggles } = setup();
+      const item = toggles[1].closest('.menu__item');
+      pointer(item, 'pointerenter');
+      click(toggles[1]);
+      expect(shown(toggles[1])).toBe(false);
+      expect(expanded(toggles[1])).toBe('false');
+      click(toggles[1]);
+      expect(shown(toggles[1])).toBe(true);
+      expect(expanded(toggles[1])).toBe('true');
+      click(toggles[1]);
+      pointer(item, 'pointerleave');
+      pointer(item, 'pointerenter');
+      expect(shown(toggles[1])).toBe(true);
+    });
+
+    test('entering one item closes the other', () => {
+      const { toggles } = setup();
+      click(toggles[0]);
+      pointer(toggles[1].closest('.menu__item'), 'pointerenter');
+      expect(shown(toggles[0])).toBe(false);
+      expect(shown(toggles[1])).toBe(true);
+    });
+
+    test('touch and pen pointers, and the phone/tablet panel, do not open on hover', () => {
+      const { toggles, burger } = setup();
+      const item = toggles[0].closest('.menu__item');
+      pointer(item, 'pointerenter', 'touch');
+      expect(shown(toggles[0])).toBe(false);
+      click(toggles[0]);
+      pointer(item, 'pointerleave', 'touch');
+      expect(shown(toggles[0])).toBe(true);
+      burger.getClientRects = () => [{}]; // burger visible: panel layout
+      pointer(item, 'pointerleave');
+      expect(shown(toggles[0])).toBe(true);
+      click(toggles[0]);
+      pointer(item, 'pointerenter');
+      expect(shown(toggles[0])).toBe(false);
+    });
+
+    test('focus leaving an open item closes it; moving inside does not', () => {
+      const { toggles, nav } = setup();
+      const item = toggles[0].closest('.menu__item');
+      click(toggles[0]);
+      const inside = item.querySelector('.menu__sublink');
+      toggles[0].dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: inside }));
+      expect(shown(toggles[0])).toBe(true);
+      inside.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: nav.querySelector('a[href="#/contacts"]') }));
+      expect(shown(toggles[0])).toBe(false);
+    });
+
+    test('Escape inside an open submenu closes it and focuses its toggle', () => {
+      const { toggles } = setup();
+      click(toggles[0]);
+      toggles[0].closest('.menu__item').querySelector('.menu__sublink').focus();
+      key('Escape');
+      expect(shown(toggles[0])).toBe(false);
+      expect(document.activeElement).toBe(toggles[0]);
+    });
+  });
+
   test('a click outside the header closes submenus', () => {
     const { header, toggles } = setup();
     click(toggles[0]);

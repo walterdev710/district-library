@@ -100,11 +100,16 @@ describe('startApp', () => {
     await boot();
     expect($('[data-view] h1').textContent).toBe('Larch Hill District Library');
     expect(document.activeElement).toBe(document.body); // first load: focus stays put
+    expect($('[data-slider]').classList.contains('slider--slim')).toBe(false);
     await go('#/contacts');
     expect($('[data-view] h1').textContent).toBe('Contacts');
+    expect($('[data-slider]').classList.contains('slider--slim')).toBe(true);
     expect(document.activeElement).toBe($('[data-view] h1'));
     await go('#/missing');
     expect($('[data-view] h1').textContent).toBe('Page not found');
+    expect($('[data-slider]').classList.contains('slider--slim')).toBe(true);
+    await go('#/');
+    expect($('[data-slider]').classList.contains('slider--slim')).toBe(false);
   });
 
   test('a failed load shows the error state; Try again loads the page', async () => {

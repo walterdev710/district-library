@@ -321,11 +321,6 @@ textarea {
   text-align: center;
   font-variant-numeric: lining-nums; }
 
-@media (min-width: 901px) {
-  .menu__item--parent:hover .menu__submenu,
-  .menu__item--parent:focus-within .menu__submenu {
-    display: block; } }
-
 @media (max-width: 900px) {
   .menu {
     position: absolute;
@@ -372,7 +367,8 @@ textarea {
   height: clamp(7rem, 22vh, 13rem);
   overflow: hidden;
   background: #17211b;
-  color: #fbfbf7; }
+  color: #fbfbf7;
+  transition: height 0.3s ease; }
   @media (max-width: 600px) {
     .slider {
       height: clamp(6rem, 17vh, 8.5rem); } }
@@ -513,6 +509,35 @@ textarea {
     gap: 0;
     height: 100%;
     font-size: 1.5625rem; }
+  .slider--slim {
+    height: 7.5rem; }
+    @media (max-width: 600px) {
+      .slider--slim {
+        height: 5rem; } }
+    @media (max-height: 560px) {
+      .slider--slim {
+        height: 3.5rem; } }
+  .slider--slim .slider__title {
+    font-size: 1.5625rem; }
+    @media (max-width: 600px) {
+      .slider--slim .slider__title {
+        font-size: 1.0625rem; } }
+  .slider--slim .slider__controls {
+    right: 3.5rem;
+    bottom: 0.25rem; }
+  .slider--slim .slider__text {
+    display: none; }
+  @media (max-width: 600px) {
+    .slider--slim .slider__link {
+      display: none; } }
+  @media (max-height: 560px) {
+    .slider--slim .slider__link {
+      display: none; } }
+  @media (max-height: 560px) {
+    .slider--slim .slider__arrow {
+      width: 2rem;
+      height: 2rem;
+      font-size: 1.25rem; } }
 
 .breadcrumbs {
   border-bottom: 1px solid #cfd6cd;
