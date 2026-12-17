@@ -1,0 +1,91 @@
+{
+  "name": "Larch Hill District Library",
+  "tagline": "Free books, quiet tables and a warm reading room for everyone in the district.",
+  "about": [
+    "The Larch Hill District Library has served the villages of the upper valley since 1958. We lend around 40,000 books a year, run a children's story hour every Saturday and keep a local history room with maps, parish records and photographs of the district.",
+    "Membership is free for anyone who lives, works or studies in the district. Bring a document with your address to the front desk and we will issue your library card the same day."
+  ],
+  "hours": [
+    {
+      "day": "Monday",
+      "open": "10:00",
+      "close": "18:00"
+    },
+    {
+      "day": "Tuesday",
+      "open": "10:00",
+      "close": "20:00"
+    },
+    {
+      "day": "Wednesday",
+      "open": "10:00",
+      "close": "18:00"
+    },
+    {
+      "day": "Thursday",
+      "open": "10:00",
+      "close": "20:00"
+    },
+    {
+      "day": "Friday",
+      "open": "10:00",
+      "close": "17:00"
+    },
+    {
+      "day": "Saturday",
+      "open": "09:00",
+      "close": "14:00"
+    },
+    {
+      "day": "Sunday",
+      "open": null,
+      "close": null
+    }
+  ],
+  "rules": [
+    "You can borrow up to 5 books at a time.",
+    "A loan lasts at most 28 days. Choose your own start and end dates when you borrow.",
+    "A loan can start today or up to 7 days ahead, so you have time to collect the book.",
+    "Return books to the front desk or the drop box by the rear entrance, which is open all week.",
+    "Please keep phone calls to the lobby and food out of the reading room."
+  ],
+  "loanPolicy": {
+    "maxDays": 28,
+    "maxStartAheadDays": 7,
+    "defaultDays": 14,
+    "maxActiveLoans": 5
+  },
+  "founded": 1958,
+  "facts": [
+    {
+      "value": "40,000",
+      "label": "loans a year"
+    },
+    {
+      "value": "45",
+      "label": "titles in the online catalog"
+    },
+    {
+      "value": "6",
+      "label": "subjects on the shelves"
+    },
+    {
+      "value": "1958",
+      "label": "serving the valley since"
+    }
+  ],
+  "services": [
+    {
+      "title": "Reading room",
+      "text": "Forty quiet seats, free Wi-Fi and daily newspapers."
+    },
+    {
+      "title": "Children's corner",
+      "text": "Story hour every Saturday at 10:00 and a shelf of picture books."
+    },
+    {
+      "title": "Local history room",
+      "text": "Maps, parish records and old photographs of the district."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+// App shell: header, breadcrumbs and the content block in a full-height grid.
+// Only .page__body scrolls, so the header and breadcrumbs stay in place.
+
+.page {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+
+  &__header {
+    position: relative;
+    z-index: $header-z;
+  }
+
+  &__breadcrumbs {
+    position: relative;
+    z-index: 1;
+  }
+
+  // The content block: stretches over all the space left and scrolls.
+  &__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  &__main {
+    @include container;
+
+    flex: 1 0 auto;
+    padding-block: $space-6 $space-7;
+
+    &:focus {
+      outline: none;
+    }
+
+    @include respond-to("phone") {
+      padding-block: $space-5 $space-6;
+    }
+  }
+
+  &__footer {
+    flex-shrink: 0;
+  }
+}

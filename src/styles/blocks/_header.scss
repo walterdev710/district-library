@@ -1,0 +1,93 @@
+// Top block: logo and main menu bar, then the slider.
+
+.header {
+  background: $page;
+  border-bottom: 1px solid $line;
+
+  &__bar {
+    @include container;
+
+    position: relative;
+    z-index: 2; // the menu panel opens over the slider
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-5;
+    min-height: 4rem;
+  }
+
+  &__burger {
+    display: none;
+
+    @include respond-to("tablet") {
+      display: flex;
+    }
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  color: $ink;
+  text-decoration: none;
+
+  &:hover {
+    color: $ink;
+  }
+
+  &__mark {
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    fill: $lamp;
+  }
+
+  &__name {
+    font-size: $step-1;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  &__sub {
+    font-weight: 400;
+    color: $ink-soft;
+
+    @include respond-to("phone") {
+      display: none;
+    }
+  }
+}
+
+.burger {
+  @extend %button-reset;
+
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: $space-2 $space-3;
+  border-radius: $radius;
+
+  @include hover-tint;
+
+  &__line {
+    display: block;
+    height: 2px;
+    background: $ink;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  &[aria-expanded="true"] &__line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  &[aria-expanded="true"] &__line:nth-child(2) {
+    opacity: 0;
+  }
+
+  &[aria-expanded="true"] &__line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}

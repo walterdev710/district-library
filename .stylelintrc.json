@@ -1,0 +1,16 @@
+{
+  "extends": "stylelint-config-standard-scss",
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+      { "message": "Use BEM class names: block, block__element or block--modifier (%s)" }
+    ],
+    "scss/no-global-function-names": null,
+    "scss/load-no-partial-leading-underscore": true,
+    "color-function-notation": "legacy",
+    "alpha-value-notation": "number",
+    "media-feature-range-notation": "prefix",
+    "import-notation": "string",
+    "scss/load-partial-extension": "never"
+  }
+}

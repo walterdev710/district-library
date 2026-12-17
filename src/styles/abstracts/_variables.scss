@@ -1,0 +1,48 @@
+// Design tokens: colors, type, spacing and breakpoints.
+
+// Colors
+$ink: #1e2a33; // body text, slate blue-black
+$ink-soft: #4d5a63; // secondary text
+$page: #e9eee8; // page background, pale sage
+$card: #fbfbf7; // catalog card stock
+$line: #cfd6cd; // borders and rules
+$lamp: #2f5d46; // reading-lamp green, links and buttons
+$lamp-dark: #234736;
+$stamp: #5a3e8e; // date stamp ink
+$rule-red: #b23a3a; // catalog card heading rule, errors
+$card-blue: #dfe7ef; // faint ruled lines on a card
+$night: #17211b; // slider shade
+
+// Type
+$serif: "Iowan Old Style", "Palatino Linotype", palatino, "URW Palladio L", p052, "Book Antiqua", georgia, serif;
+$typed: "Courier Prime", "Courier New", "Nimbus Mono PS", "Liberation Mono", courier, monospace;
+
+// Modular scale, ratio 1.25
+$step-xs: 0.85rem;
+$step-0: 1.0625rem;
+$step-1: 1.25rem;
+$step-2: 1.5625rem;
+$step-3: 1.953rem;
+$step-4: 2.441rem;
+$step-5: 3.2rem;
+
+// Spacing
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+$space-7: 3rem;
+$space-8: 4.5rem;
+$content-width: 76rem;
+$radius: 3px;
+$tile: 300px; // gallery tile size
+$header-z: 20;
+
+// Breakpoints (max-width)
+$breakpoints: (
+  "desktop": 1100px,
+  "tablet": 900px,
+  "phone": 600px,
+);

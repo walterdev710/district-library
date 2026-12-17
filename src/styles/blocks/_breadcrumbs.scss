@@ -1,0 +1,35 @@
+// Breadcrumbs: on top of the content block, under the header.
+
+.breadcrumbs {
+  border-bottom: 1px solid $line;
+  background: $card;
+  font-size: $step-xs;
+
+  &__list {
+    @extend %list-reset;
+    @include container;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-block: $space-1;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    & + &::before {
+      content: "/";
+      padding-inline: $space-2;
+      color: $ink-soft;
+    }
+  }
+
+  &__current {
+    color: $ink-soft;
+  }
+}

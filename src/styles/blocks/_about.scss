@@ -1,0 +1,86 @@
+// About page and the opening hours table.
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: $space-8;
+  align-items: start;
+
+  @include respond-to("tablet") {
+    grid-template-columns: minmax(0, 1fr);
+    gap: $space-6;
+  }
+
+  &__story {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-4;
+    max-width: 40rem;
+  }
+
+  &__heading {
+    margin-top: $space-4;
+    font-size: $step-2;
+    font-weight: 500;
+
+    &--first {
+      margin-top: 0;
+      margin-bottom: $space-3;
+    }
+  }
+
+  &__text {
+    line-height: 1.7;
+  }
+
+  &__gallery {
+    margin-top: $space-3;
+  }
+}
+
+.rules {
+  margin: 0;
+  padding-left: 1.2rem;
+
+  &__item {
+    & + & {
+      margin-top: $space-2;
+    }
+
+    &::marker {
+      color: $lamp;
+    }
+  }
+}
+
+.hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: lining-nums tabular-nums;
+
+  &__day,
+  &__time {
+    padding: $space-1 0;
+    border-bottom: 1px solid $line;
+    text-align: left;
+  }
+
+  &__day {
+    font-weight: 400;
+  }
+
+  &__time {
+    text-align: right;
+  }
+
+  &__row--today &__day,
+  &__row--today &__time {
+    color: $lamp;
+    font-weight: 600;
+  }
+
+  &__mark {
+    font-weight: 400;
+  }
+}

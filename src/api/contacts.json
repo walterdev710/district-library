@@ -1,0 +1,22 @@
+{
+  "address": {
+    "street": "14 Orchard Row",
+    "city": "Larch Hill",
+    "postcode": "LH4 2QT",
+    "directions": "Two minutes from the Market Square bus stop (lines 3 and 12). Bicycle racks and four accessible parking spaces at the rear entrance."
+  },
+  "location": {
+    "lat": 54.4589,
+    "lng": -3.0245,
+    "zoom": 16
+  },
+  "phone": "+1 555 014 2290",
+  "email": "desk@larchhill-library.example",
+  "desk": "The front desk answers the phone during opening hours.",
+  "topics": [
+    { "id": "general", "label": "General question" },
+    { "id": "loans", "label": "Loans and renewals" },
+    { "id": "events", "label": "Events and story hour" },
+    { "id": "history", "label": "Local history room" }
+  ]
+}

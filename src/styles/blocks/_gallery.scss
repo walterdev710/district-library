@@ -1,0 +1,150 @@
+// Gallery: 300 x 300 px tiles whatever the size of the original picture.
+// "Crop" fills the tile (object-fit: cover); "whole picture" letterboxes it
+// (object-fit: contain). Tiles shrink only when the screen is narrower than 300 px.
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  &__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-4 $space-7;
+  }
+
+  &__group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__legend {
+    @extend %label;
+
+    margin-bottom: $space-2;
+    padding: 0;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__summary {
+    color: $ink-soft;
+  }
+
+  &__grid {
+    @extend %list-reset;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(css-min(100%, $tile), $tile));
+    gap: $space-5;
+  }
+
+  &__item {
+    min-width: 0;
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  &__frame {
+    @extend %button-reset;
+    @include square($tile);
+
+    display: block;
+    overflow: hidden;
+    border: 1px solid $line;
+    border-radius: $radius;
+    background: $night;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.3s ease;
+
+    &--cover {
+      object-fit: cover;
+    }
+
+    &--contain {
+      object-fit: contain;
+    }
+  }
+
+  &__frame:hover &__image {
+    transform: scale(1.04);
+  }
+
+  &__caption {
+    max-width: $tile;
+    font-size: $step-xs;
+  }
+
+  &__size {
+    display: block;
+    color: $ink-soft;
+    font-family: $typed;
+    font-size: 0.75rem;
+  }
+}
+
+.lightbox {
+  max-width: calc(100vw - #{$space-6});
+  max-height: calc(100dvh - #{$space-6});
+  padding: $space-4;
+  border: 0;
+  border-radius: $radius;
+  background: $card;
+  overflow: auto;
+
+  &::backdrop {
+    background: rgba($night, 0.85);
+  }
+
+  &__figure {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__image {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 12rem);
+    margin-inline: auto;
+  }
+
+  &__caption {
+    max-width: 40rem;
+  }
+
+  &__meta {
+    display: block;
+    color: $ink-soft;
+    font-size: $step-xs;
+  }
+
+  &__close {
+    @extend %button-reset;
+    @include flex-center;
+
+    position: absolute;
+    top: $space-2;
+    right: $space-2;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: rgba($night, 0.6);
+    color: $card;
+    font-size: $step-2;
+  }
+}

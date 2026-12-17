@@ -1,0 +1,260 @@
+// Catalog page: toolbar, summary, cards and pagination.
+
+.catalog {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  &__summary {
+    color: $ink-soft;
+  }
+
+  &__list {
+    @extend %list-reset;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(css-min(100%, 15rem), 1fr));
+    gap: $space-5;
+  }
+}
+
+// A catalog card: a red heading rule, faint blue lines and the rod hole
+// near the bottom edge, like the cards in a card-catalog drawer.
+.book-card {
+  display: flex;
+
+  &__body {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 13.5rem;
+    padding: $space-3 $space-4 $space-5;
+    border: 1px solid $line;
+    border-radius: 2px;
+    background-color: $card;
+    background-image:
+      linear-gradient($rule-red, $rule-red),
+      repeating-linear-gradient(to bottom, transparent 0, transparent 24px, $card-blue 24px, $card-blue 25px);
+    background-position: 0 37px, 0 39px;
+    background-repeat: no-repeat, no-repeat;
+    background-size: 100% 2px, 100% 100%;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0.45rem;
+      left: 50%;
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      background: $page;
+      box-shadow: inset 0 1px 1px rgba($ink, 0.25);
+      transform: translateX(-50%);
+    }
+  }
+
+  &__call {
+    height: 1.85rem;
+    margin-bottom: $space-3;
+    color: $ink-soft;
+    font-family: $typed;
+    font-size: $step-xs;
+    line-height: 1.85rem;
+  }
+
+  &__title {
+    font-size: $step-1;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  &__author {
+    margin-top: $space-1;
+    color: $ink-soft;
+  }
+
+  &__subject {
+    margin-top: $space-1;
+    color: $ink-soft;
+    font-size: $step-xs;
+    font-style: italic;
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    margin-top: auto;
+    padding-top: $space-4;
+  }
+
+  &__shelf {
+    color: $ink-soft;
+    font-size: $step-xs;
+
+    &--available {
+      color: $lamp;
+      font-weight: 600;
+    }
+
+    &--mine {
+      color: $stamp;
+      font-weight: 600;
+    }
+  }
+}
+
+// The date-due stamp: violet ink, a little crooked, as if pressed by hand.
+.stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $space-1 $space-3;
+  border: 2px solid $stamp;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px $card, inset 0 0 0 3px rgba($stamp, 0.7);
+  color: $stamp;
+  font-family: $typed;
+  line-height: 1.2;
+  transform: rotate(-4deg);
+  opacity: 0.92;
+
+  &__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  &__date {
+    font-size: $step-0;
+    font-weight: 700;
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+  }
+}
+
+.pagination {
+  &__list {
+    @extend %list-reset;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__item--gap {
+    padding-inline: $space-1;
+    color: $ink-soft;
+  }
+
+  &__button {
+    @extend %button-reset;
+    @extend %surface;
+
+    min-width: 2.6rem;
+    min-height: 2.6rem;
+    padding: 0 $space-3;
+    font-variant-numeric: lining-nums;
+
+    &:disabled {
+      color: rgba($ink, 0.4);
+      cursor: default;
+    }
+
+    &:hover:not(:disabled) {
+      border-color: $lamp;
+      color: $lamp;
+    }
+
+    &--current {
+      border-color: $lamp;
+      background: $lamp;
+      color: $card;
+
+      &:hover:not(:disabled) {
+        color: $card;
+      }
+    }
+
+    &--step {
+      @include respond-to("phone") {
+        min-width: 0;
+        padding: 0 $space-2;
+      }
+    }
+  }
+}
+
+.checkout {
+  @extend %surface;
+
+  width: calc(100% - #{$space-6});
+  max-width: 32rem;
+  padding: 0;
+  color: $ink;
+  box-shadow: 0 18px 50px rgba($ink, 0.3);
+
+  &::backdrop {
+    background: rgba($ink, 0.45);
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+    padding: $space-6;
+
+    @include respond-to("phone") {
+      padding: $space-5 $space-4;
+    }
+  }
+
+  &__title {
+    font-size: $step-2;
+    font-weight: 500;
+  }
+
+  &__book {
+    padding: $space-3 $space-4;
+    border-left: 3px solid $rule-red;
+    background: $page;
+  }
+
+  &__book-title {
+    font-weight: 600;
+  }
+
+  &__book-meta {
+    color: $ink-soft;
+  }
+
+  &__dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $space-4;
+
+    @include respond-to("phone") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__length {
+    margin-top: -$space-3;
+    color: $stamp;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: $space-3;
+  }
+}

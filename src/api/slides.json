@@ -1,0 +1,30 @@
+[
+  {
+    "image": "assets/slides/open-book.jpg",
+    "alt": "An open book lying on a table",
+    "title": "Borrow a book online",
+    "text": "Pick your own start and return dates.",
+    "link": { "href": "#/catalog", "label": "Open the catalog" }
+  },
+  {
+    "image": "assets/slides/reading-room.jpg",
+    "alt": "Readers sitting by the tall windows of a reading room",
+    "title": "A quiet reading room",
+    "text": "Forty seats, free Wi-Fi and the daily papers.",
+    "link": { "href": "#/about", "label": "About the library" }
+  },
+  {
+    "image": "assets/slides/long-table.jpg",
+    "alt": "A long wooden study table in a bright room",
+    "title": "Story hour on Saturdays",
+    "text": "Every Saturday at 10:00 in the children's corner.",
+    "link": { "href": "#/catalog?subject=children", "label": "Children's books" }
+  },
+  {
+    "image": "assets/slides/district.jpg",
+    "alt": "Roofs of a small town seen from above",
+    "title": "At the heart of the district",
+    "text": "Two minutes from the Market Square bus stop.",
+    "link": { "href": "#/contacts", "label": "Find us" }
+  }
+]

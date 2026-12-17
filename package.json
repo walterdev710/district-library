@@ -1,0 +1,37 @@
+{
+  "name": "district-library",
+  "version": "1.0.0",
+  "description": "Website of the Larch Hill District Library: library information, a catalog of books by subject with due dates, book checkout, gallery and contacts.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "node-sass src/styles --output src/dist && node-sass src/styles/style.scss src/dist/style.min.css --output-style compressed",
+    "lint": "npm run lint:js && npm run lint:scss",
+    "lint:js": "eslint --max-warnings 0 .",
+    "lint:scss": "stylelint --max-warnings 0 \"src/styles/**/*.scss\"",
+    "test": "jest --coverage",
+    "start": "serve src --listen 3000"
+  },
+  "engines": {
+    "node": ">=20 <21"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/walterdev710/district-library.git"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/core": "^7.29.20",
+    "@babel/preset-env": "^7.29.20",
+    "@eslint/js": "^9.39.5",
+    "babel-jest": "^30.5.2",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "node-sass": "^9.0.0",
+    "serve": "^14.2.8",
+    "stylelint": "^16.26.1",
+    "stylelint-config-standard-scss": "^16.0.0"
+  }
+}

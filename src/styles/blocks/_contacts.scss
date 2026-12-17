@@ -1,0 +1,130 @@
+// Contacts page: map, address card and contact form. Also My loans.
+
+.contacts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-areas:
+    "map info"
+    "form info";
+  gap: $space-6;
+  align-items: start;
+
+  @include respond-to("tablet") {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "map"
+      "info"
+      "form";
+  }
+
+  &__map {
+    grid-area: map;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    grid-area: info;
+  }
+
+  &__form {
+    grid-area: form;
+    max-width: 36rem;
+  }
+
+  &__heading {
+    margin-top: $space-3;
+    font-size: $step-1;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  &__address {
+    font-style: normal;
+  }
+
+  &__note {
+    color: $ink-soft;
+    font-size: $step-xs;
+  }
+
+  &__link {
+    overflow-wrap: anywhere;
+  }
+}
+
+.map {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  &__frame {
+    display: block;
+    width: 100%;
+    height: clamp(16rem, 45vh, 26rem);
+    border: 1px solid $line;
+    border-radius: $radius;
+    background: $card;
+  }
+
+  &__caption {
+    font-size: $step-xs;
+  }
+}
+
+.loans {
+  &__list {
+    @extend %list-reset;
+
+    border-top: 1px solid $line;
+  }
+}
+
+.loan {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) 9rem auto;
+  gap: $space-5;
+  align-items: center;
+  padding-block: $space-4;
+  border-bottom: 1px solid $line;
+
+  @include respond-to("tablet") {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: $space-1 $space-4;
+  }
+
+  &__title {
+    font-weight: 600;
+  }
+
+  &__author,
+  &__dates {
+    color: $ink-soft;
+  }
+
+  &__dates,
+  &__left {
+    @include respond-to("tablet") {
+      grid-column: 1;
+    }
+  }
+
+  &__left {
+    color: $stamp;
+    font-weight: 600;
+
+    &--late {
+      color: $rule-red;
+    }
+  }
+
+  &__return {
+    @include respond-to("tablet") {
+      grid-row: 1 / span 3;
+      grid-column: 2;
+    }
+  }
+}

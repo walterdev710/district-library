@@ -1,0 +1,89 @@
+// Loading, empty and error states, the page heading and the toast.
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-6;
+  border: 1px dashed $line;
+  border-radius: $radius;
+
+  @include respond-to("phone") {
+    padding: $space-5 $space-4;
+  }
+
+  &--loading {
+    border-style: solid;
+    color: $ink-soft;
+  }
+
+  &--error {
+    border: 0;
+    border-left: 3px solid $rule-red;
+    background: $card;
+  }
+
+  &__title {
+    font-size: $step-2;
+    font-weight: 500;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+}
+
+.view-head {
+  margin-bottom: $space-6;
+
+  &__title {
+    font-size: $step-4;
+    font-weight: 500;
+
+    &:focus {
+      outline: none;
+    }
+
+    @include respond-to("phone") {
+      font-size: $step-3;
+    }
+  }
+
+  &__note {
+    max-width: 42rem;
+    margin-top: $space-2;
+    color: $ink-soft;
+  }
+}
+
+.panel {
+  @extend %surface;
+
+  padding: $space-5;
+
+  @include respond-to("phone") {
+    padding: $space-4;
+  }
+}
+
+.toast {
+  position: fixed;
+  bottom: $space-5;
+  left: 50%;
+  z-index: $header-z + 5;
+  width: max-content;
+  max-width: calc(100% - #{$space-6});
+  padding: $space-3 $space-5;
+  border-radius: $radius;
+  background: $ink;
+  color: $card;
+  transform: translateX(-50%);
+  box-shadow: 0 6px 20px rgba($ink, 0.25);
+
+  &--error {
+    background: $rule-red;
+  }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Larch Hill District Library</title>
+  <meta name="description" content="Opening hours, borrowing rules, the book catalog and the gallery of the Larch Hill District Library.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="dist/style.min.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#content" data-skip-link>Skip to content</a>
+
+  <!-- Top block: brand, main menu and the image slider. Stays in place while the content scrolls. -->
+  <header class="page__header header" data-header>
+    <div class="header__bar">
+      <a class="logo header__logo" href="#/">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 3 6 17h6l-5 7h7v5h4v-5h7l-5-7h6z" />
+        </svg>
+        <span class="logo__name">Larch Hill<span class="logo__sub"> District Library</span></span>
+      </a>
+
+      <button class="burger header__burger" type="button" aria-expanded="false" aria-controls="main-menu" data-menu-burger>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav class="menu header__menu" id="main-menu" aria-label="Main" data-menu>
+        <ul class="menu__list">
+          <li class="menu__item">
+            <a class="menu__link" href="#/" data-route-link="home">Home</a>
+          </li>
+          <li class="menu__item menu__item--parent">
+            <a class="menu__link" href="#/catalog" data-route-link="catalog">Catalog</a>
+            <button class="menu__toggle" type="button" aria-expanded="false" aria-controls="submenu-catalog" data-submenu-toggle>
+              <span class="visually-hidden">Catalog subjects</span>
+            </button>
+            <ul class="menu__submenu" id="submenu-catalog" data-subject-menu>
+              <li class="menu__subitem">
+                <a class="menu__sublink" href="#/catalog">All books</a>
+              </li>
+              <!-- One link per subject, loaded from the API (api/books.json). -->
+            </ul>
+          </li>
+          <li class="menu__item menu__item--parent">
+            <a class="menu__link" href="#/about" data-route-link="about">About us</a>
+            <button class="menu__toggle" type="button" aria-expanded="false" aria-controls="submenu-about" data-submenu-toggle>
+              <span class="visually-hidden">About us pages</span>
+            </button>
+            <ul class="menu__submenu" id="submenu-about">
+              <li class="menu__subitem">
+                <a class="menu__sublink" href="#/about">The library</a>
+              </li>
+              <li class="menu__subitem">
+                <a class="menu__sublink" href="#/gallery">Gallery</a>
+              </li>
+            </ul>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#/contacts" data-route-link="contacts">Contacts</a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#/loans" data-route-link="loans">My loans <span class="menu__badge" data-loan-count hidden></span></a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Slides are loaded from the API (api/slides.json). -->
+    <section class="slider header__slider" aria-roledescription="carousel" aria-label="Library highlights" data-slider></section>
+  </header>
+
+  <nav class="page__breadcrumbs breadcrumbs" aria-label="Breadcrumb" data-breadcrumbs></nav>
+
+  <!-- Content block: fills the rest of the window and is the only part that scrolls. -->
+  <div class="page__body" data-scroll>
+    <main class="page__main" id="content" tabindex="-1" data-view>
+      <noscript>
+        <p class="state__text">This site needs JavaScript. Please turn it on and reload the page.</p>
+      </noscript>
+    </main>
+
+    <footer class="page__footer footer">
+      <p class="footer__text" data-footer-text>Larch Hill District Library</p>
+      <p class="footer__credits">Photos from <a class="footer__link" href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. Map data © <a class="footer__link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+    </footer>
+  </div>
+
+  <!-- Checkout dialog -->
+  <dialog class="checkout" aria-labelledby="checkout-title" data-checkout>
+    <form class="checkout__form" method="dialog" novalidate>
+      <h2 class="checkout__title" id="checkout-title">Borrow this book</h2>
+      <div class="checkout__book" data-checkout-book></div>
+
+      <div class="checkout__dates">
+        <div class="form__field">
+          <label class="form__label" for="loan-start">First day of loan</label>
+          <input class="form__input" type="date" id="loan-start" name="start" required aria-describedby="loan-start-error">
+          <p class="form__error" id="loan-start-error" data-error-for="start"></p>
+        </div>
+        <div class="form__field">
+          <label class="form__label" for="loan-end">Return by</label>
+          <input class="form__input" type="date" id="loan-end" name="end" required aria-describedby="loan-end-error">
+          <p class="form__error" id="loan-end-error" data-error-for="end"></p>
+        </div>
+      </div>
+      <p class="checkout__length" data-loan-length aria-live="polite"></p>
+      <p class="form__error" data-error-for="form" role="alert"></p>
+
+      <div class="checkout__actions">
+        <button class="button button--quiet" type="button" data-modal-close>Cancel</button>
+        <button class="button" type="submit">Borrow book</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Gallery lightbox -->
+  <dialog class="lightbox" aria-label="Photo" data-lightbox>
+    <figure class="lightbox__figure">
+      <img class="lightbox__image" src="assets/favicon.svg" alt="" data-lightbox-image>
+      <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
+    </figure>
+    <button class="lightbox__close" type="button" data-modal-close>
+      <span aria-hidden="true">×</span><span class="visually-hidden">Close</span>
+    </button>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+</body>
+</html>

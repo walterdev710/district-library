@@ -1,0 +1,18 @@
+// Site footer, at the end of the content block.
+
+.footer {
+  @include container;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $space-2 $space-5;
+  padding-block: $space-5;
+  border-top: 1px solid $line;
+  color: $ink-soft;
+  font-size: $step-xs;
+
+  &__link {
+    color: inherit;
+  }
+}
