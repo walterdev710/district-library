@@ -1,7 +1,7 @@
 // Home page: welcome, open-now note, catalog search, facts, services, books due back soon.
 
 import { escapeHTML } from '../core/dom.js';
-import { formatShort } from '../core/dates.js';
+import { formatShort, toISO } from '../core/dates.js';
 import { openingStatus } from '../services/hours.js';
 import { bookStatus, dueSoon } from '../services/catalog.js';
 import { buildHash } from '../core/router.js';
@@ -15,7 +15,7 @@ function dueSoonHTML(books, statusOf) {
     <li class="due-list__item">
       <span class="due-list__title">${escapeHTML(book.title)}</span>
       <span class="due-list__author">${escapeHTML(book.author)}</span>
-      <time class="due-list__date">${formatShort(statusOf(book).due)}</time>
+      <time class="due-list__date" datetime="${toISO(statusOf(book).due)}">${formatShort(statusOf(book).due)}</time>
     </li>`).join('');
 }
 

@@ -19,7 +19,6 @@
     "type": "git",
     "url": "git+https://github.com/walterdev710/district-library.git"
   },
-  "license": "MIT",
   "devDependencies": {
     "@babel/core": "^7.29.20",
     "@babel/preset-env": "^7.29.20",
