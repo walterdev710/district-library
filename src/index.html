@@ -79,9 +79,14 @@
   <!-- Content block: fills the rest of the window and is the only part that scrolls. -->
   <div class="page__body" data-scroll>
     <main class="page__main" id="content" tabindex="-1" data-view>
-      <noscript>
-        <p class="state__text">This site needs JavaScript. Please turn it on and reload the page.</p>
-      </noscript>
+      <!-- Replaced by the first page as soon as the scripts run. -->
+      <div class="state state--loading">
+        <p class="state__text">Loading…</p>
+        <p class="state__text">If this message stays, the page was opened from a file. Browsers block JavaScript modules there: run <code class="state__code">npm start</code> and open http://localhost:3000 (see README).</p>
+        <noscript>
+          <p class="state__text">This site needs JavaScript. Please turn it on and reload the page.</p>
+        </noscript>
+      </div>
     </main>
 
     <footer class="page__footer footer">

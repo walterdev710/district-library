@@ -3,7 +3,10 @@
   "rules": {
     "selector-class-pattern": [
       "^[a-z][a-z0-9]*(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
-      { "message": "Use BEM class names: block, block__element or block--modifier (%s)" }
+      {
+        "message": "Use BEM class names: block, block__element or block--modifier (%s)",
+        "resolveNestedSelectors": true
+      }
     ],
     "scss/no-global-function-names": null,
     "scss/load-no-partial-leading-underscore": true,

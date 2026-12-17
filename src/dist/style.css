@@ -702,6 +702,9 @@ textarea {
   .state__title {
     font-size: 1.5625rem;
     font-weight: 500; }
+  .state__code {
+    font-family: "Courier Prime", "Courier New", "Nimbus Mono PS", "Liberation Mono", courier, monospace;
+    font-size: 0.95em; }
   .state__links {
     display: flex;
     flex-wrap: wrap;

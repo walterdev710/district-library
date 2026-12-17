@@ -29,6 +29,11 @@
     font-weight: 500;
   }
 
+  &__code {
+    font-family: $typed;
+    font-size: 0.95em;
+  }
+
   &__links {
     display: flex;
     flex-wrap: wrap;
