@@ -458,8 +458,7 @@ textarea {
     border-radius: 50%;
     background: rgba(23, 33, 27, 0.45);
     color: #fbfbf7;
-    font-size: 1.953rem;
-    line-height: 1;
+    line-height: 0;
     transform: translateY(-50%); }
     .slider__arrow:hover {
       background: rgba(23, 33, 27, 0.75); }
@@ -467,6 +466,15 @@ textarea {
       left: 0.75rem; }
     .slider__arrow--next {
       right: 0.75rem; }
+  .slider__chevron {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round; }
   .slider__controls {
     position: absolute;
     right: 1rem;
@@ -536,8 +544,11 @@ textarea {
   @media (max-height: 560px) {
     .slider--slim .slider__arrow {
       width: 2rem;
-      height: 2rem;
-      font-size: 1.25rem; } }
+      height: 2rem; } }
+  @media (max-height: 560px) {
+    .slider--slim .slider__chevron {
+      width: 1rem;
+      height: 1rem; } }
 
 .breadcrumbs {
   border-bottom: 1px solid #cfd6cd;

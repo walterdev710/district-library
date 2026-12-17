@@ -127,8 +127,7 @@
     border-radius: 50%;
     background: rgba($night, 0.45);
     color: $card;
-    font-size: $step-3;
-    line-height: 1;
+    line-height: 0;
     transform: translateY(-50%);
 
     &:hover {
@@ -142,6 +141,19 @@
     &--next {
       right: $space-3;
     }
+  }
+
+  // Chevron drawn as an SVG, symmetric in its 24 x 24 box, so it sits in the
+  // exact centre of the round button whatever the font.
+  &__chevron {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   &__controls {
@@ -251,7 +263,13 @@
     @include short-screen {
       width: 2rem;
       height: 2rem;
-      font-size: $step-1;
+    }
+  }
+
+  &--slim &__chevron {
+    @include short-screen {
+      width: 1rem;
+      height: 1rem;
     }
   }
 }

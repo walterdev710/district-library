@@ -19,8 +19,8 @@ export function sliderHTML(slides) {
 
   return `
     <ul class="slider__track" aria-live="off">${items}</ul>
-    <button class="slider__arrow slider__arrow--prev" type="button" data-slide-prev aria-label="Previous slide"><span aria-hidden="true">‹</span></button>
-    <button class="slider__arrow slider__arrow--next" type="button" data-slide-next aria-label="Next slide"><span aria-hidden="true">›</span></button>
+    <button class="slider__arrow slider__arrow--prev" type="button" data-slide-prev aria-label="Previous slide"><svg class="slider__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="15.5 5 8.5 12 15.5 19"/></svg></button>
+    <button class="slider__arrow slider__arrow--next" type="button" data-slide-next aria-label="Next slide"><svg class="slider__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="8.5 5 15.5 12 8.5 19"/></svg></button>
     <div class="slider__controls">
       <div class="slider__dots">${dots}</div>
       <button class="slider__toggle" type="button" data-slide-toggle>Pause</button>

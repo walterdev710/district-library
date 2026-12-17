@@ -18,6 +18,20 @@ describe('sliderHTML', () => {
     expect(document.querySelectorAll('[data-slide-to]')).toHaveLength(slides.length);
     expect(document.querySelectorAll('img[loading="lazy"]')).toHaveLength(slides.length - 1);
   });
+
+  test('arrows are labelled buttons with a symmetric SVG chevron, not a text glyph', () => {
+    document.body.innerHTML = sliderHTML(slides);
+    const prev = document.querySelector('[data-slide-prev]');
+    const next = document.querySelector('[data-slide-next]');
+    expect(prev.getAttribute('aria-label')).toBe('Previous slide');
+    expect(next.getAttribute('aria-label')).toBe('Next slide');
+    for (const button of [prev, next]) {
+      expect(button.textContent.trim()).toBe('');
+      expect(button.querySelector('svg').getAttribute('aria-hidden')).toBe('true');
+      const xs = button.querySelector('polyline').getAttribute('points').split(' ').filter((_, i) => i % 2 === 0).map(Number);
+      expect((Math.min(...xs) + Math.max(...xs)) / 2).toBe(12); // centred in the 24-wide box
+    }
+  });
 });
 
 describe('createSlider', () => {
