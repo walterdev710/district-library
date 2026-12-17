@@ -1,0 +1,178 @@
+// Main menu. Desktop: one row, items separated by vertical lines, submenus
+// drop down when the pointer enters the item or the toggle is used
+// (menu.js sets .menu__item--open). Tablet and phone: a panel opened by the
+// burger button, submenus open with their toggle button.
+
+.menu {
+  &__list {
+    @extend %list-reset;
+
+    display: flex;
+    align-items: center;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    // The vertical line between menu items.
+    & + & {
+      border-left: 1px solid $line;
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    padding: $space-2 $space-4;
+    color: $ink;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+      color: $lamp;
+      text-decoration: underline;
+    }
+
+    &[aria-current="page"] {
+      color: $lamp;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  &__item--parent &__link {
+    padding-right: $space-1;
+  }
+
+  &__toggle {
+    @extend %button-reset;
+    @include flex-center;
+
+    width: 1.75rem;
+    height: 2rem;
+    margin-right: $space-2;
+    border-radius: $radius;
+
+    @include hover-tint;
+
+    // Chevron drawn with borders.
+    &::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      border-right: 2px solid currentcolor;
+      border-bottom: 2px solid currentcolor;
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+
+    &[aria-expanded="true"]::before {
+      transform: translateY(2px) rotate(-135deg);
+    }
+  }
+
+  &__submenu {
+    @extend %list-reset;
+    @extend %surface;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1;
+    display: none;
+    min-width: 13rem;
+    padding: $space-2 0;
+    box-shadow: 0 12px 30px rgba($ink, 0.15);
+  }
+
+  &__item--open &__submenu {
+    display: block;
+  }
+
+  &__sublink {
+    display: block;
+    padding: $space-2 $space-4;
+    color: $ink;
+    text-decoration: none;
+
+    @include hover-tint;
+
+    &:hover {
+      color: $lamp;
+    }
+  }
+
+  &__badge {
+    min-width: 1.4rem;
+    padding: 0 $space-1;
+    border-radius: 1rem;
+    background: $stamp;
+    color: $card;
+    font-size: $step-xs;
+    font-weight: 400;
+    line-height: 1.4rem;
+    text-align: center;
+    font-variant-numeric: lining-nums;
+  }
+
+  // Tablet and phone: the menu becomes a panel under the bar.
+  @include respond-to("tablet") {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    max-height: calc(100dvh - 3rem);
+    overflow-y: auto;
+    padding: $space-2 $space-4 $space-4;
+    border-bottom: 1px solid $line;
+    background: $page;
+    box-shadow: 0 16px 30px rgba($ink, 0.18);
+
+    &--open {
+      display: block;
+    }
+
+    &__list {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__item {
+      flex-wrap: wrap;
+      justify-content: space-between;
+
+      & + & {
+        border-top: 1px solid $line;
+        border-left: 0;
+      }
+    }
+
+    &__link {
+      flex: 1;
+      min-height: 2.9rem;
+    }
+
+    &__toggle {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-right: 0;
+    }
+
+    &__submenu {
+      position: static;
+      flex-basis: 100%;
+      margin-bottom: $space-3;
+      box-shadow: none;
+    }
+
+    &__sublink {
+      min-height: 2.75rem;
+      padding-block: $space-3;
+    }
+  }
+}

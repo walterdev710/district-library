@@ -1,0 +1,22 @@
+{
+  "note": "Photos from Unsplash (https://unsplash.com/license), downloaded through picsum.photos at different sizes on purpose: the gallery shows every picture in a 300 x 300 px tile whatever its original size.",
+  "categories": [
+    { "id": "building", "label": "Building" },
+    { "id": "reading", "label": "Reading" },
+    { "id": "district", "label": "Around the district" }
+  ],
+  "images": [
+    { "id": "g01", "category": "building", "src": "assets/gallery/college-lawn.jpg", "width": 800, "height": 533, "caption": "The lawn in front of the old school", "author": "Vadim Sherbakov", "source": "https://unsplash.com/photos/d6ebY-faOO0" },
+    { "id": "g02", "category": "building", "src": "assets/gallery/old-door.jpg", "width": 500, "height": 750, "caption": "The oak door of the rear entrance", "author": "Paul Evans", "source": "https://unsplash.com/photos/CtkDsu4w-Rs" },
+    { "id": "g03", "category": "building", "src": "assets/gallery/bike-shed.jpg", "width": 900, "height": 600, "caption": "The bicycle shed by the car park", "author": "Alexander Shustov", "source": "https://unsplash.com/photos/OxzhYtL-00Y" },
+    { "id": "g04", "category": "reading", "src": "assets/gallery/study-desk.jpg", "width": 900, "height": 700, "caption": "A study desk in the reading room", "author": "Aleks Dorohovich", "source": "https://unsplash.com/photos/nJdwUHmaY8A" },
+    { "id": "g05", "category": "reading", "src": "assets/gallery/cafe-corner.jpg", "width": 450, "height": 600, "caption": "The coffee corner on the ground floor", "author": "Linh Nguyen", "source": "https://unsplash.com/photos/oFAVqfTSby8" },
+    { "id": "g06", "category": "reading", "src": "assets/gallery/clock.jpg", "width": 400, "height": 400, "caption": "The reading room clock", "author": "petradr", "source": "https://unsplash.com/photos/8hgm6mKK04U" },
+    { "id": "g07", "category": "reading", "src": "assets/gallery/tricycle.jpg", "width": 600, "height": 600, "caption": "Parked outside the children's corner", "author": "Florian Klauer", "source": "https://unsplash.com/photos/GG0jOrmwqtw" },
+    { "id": "g08", "category": "district", "src": "assets/gallery/canal.jpg", "width": 1000, "height": 400, "caption": "Houses along the canal", "author": "Linh Nguyen", "source": "https://unsplash.com/photos/agkblvPff5U" },
+    { "id": "g09", "category": "district", "src": "assets/gallery/meadow-path.jpg", "width": 640, "height": 427, "caption": "The meadow path to the library", "author": "Paul Jarvis", "source": "https://unsplash.com/photos/Ven2CV8IJ5A" },
+    { "id": "g10", "category": "district", "src": "assets/gallery/autumn-leaves.jpg", "width": 260, "height": 390, "caption": "Autumn leaves in Orchard Row", "author": "petradr", "source": "https://unsplash.com/photos/WqK_xV_hbug" },
+    { "id": "g11", "category": "district", "src": "assets/gallery/field-sunset.jpg", "width": 1200, "height": 480, "caption": "Sunset over the upper valley", "author": "Kenneth Thewissen", "source": "https://unsplash.com/photos/D76DklsG-5U" },
+    { "id": "g12", "category": "district", "src": "assets/gallery/valley-stream.jpg", "width": 700, "height": 525, "caption": "The stream below Larch Hill", "author": "Jerry Adney", "source": "https://unsplash.com/photos/_WiFMBRT7Aw" }
+  ]
+}

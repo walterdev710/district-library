@@ -1,0 +1,7 @@
+// Helper functions.
+
+// CSS min(), written out as is: LibSass would otherwise try to compute it
+// and fail on mixed units like 100% and 15rem.
+@function css-min($a, $b) {
+  @return unquote("min(#{$a}, #{$b})");
+}

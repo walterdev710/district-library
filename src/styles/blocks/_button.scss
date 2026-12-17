@@ -1,0 +1,40 @@
+// Buttons.
+
+.button {
+  @extend %button-reset;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: $space-2 $space-5;
+  border: 1px solid $lamp;
+  border-radius: $radius;
+  background: $lamp;
+  color: $card;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $lamp-dark;
+    background: $lamp-dark;
+    color: $card;
+  }
+
+  &--quiet {
+    background: transparent;
+    color: $lamp;
+
+    &:hover {
+      background: rgba($lamp, 0.08);
+      color: $lamp-dark;
+    }
+  }
+
+  &--small {
+    min-height: 2.1rem;
+    padding: $space-1 $space-4;
+    font-size: $step-xs;
+  }
+}

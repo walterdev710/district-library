@@ -1,0 +1,18 @@
+// Utility blocks used across the site.
+
+.visually-hidden {
+  @extend %visually-hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: -4rem;
+  left: $space-4;
+  z-index: $header-z + 10;
+  padding: $space-2 $space-4;
+  background: $card;
+
+  &:focus {
+    top: $space-4;
+  }
+}

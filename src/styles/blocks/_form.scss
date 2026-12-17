@@ -1,0 +1,151 @@
+// Forms: fields with labels and error messages, the catalog toolbar,
+// the search box and the filter chips.
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    min-width: 0;
+  }
+
+  &__label {
+    @extend %label;
+  }
+
+  &__input {
+    @extend %input;
+
+    &[aria-invalid="true"] {
+      border-color: $rule-red;
+    }
+  }
+
+  &__error {
+    color: $rule-red;
+    font-size: $step-xs;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__submit {
+    align-self: flex-start;
+  }
+
+  &__done {
+    padding: $space-3 $space-4;
+    border-left: 3px solid $lamp;
+    background: rgba($lamp, 0.08);
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+.toolbar {
+  @extend %surface;
+
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto;
+  gap: $space-4;
+  align-items: end;
+  padding: $space-4;
+
+  @include respond-to("desktop") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include respond-to("phone") {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    min-width: 0;
+
+    &--wide {
+      @include respond-to("desktop") {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  &__label {
+    @extend %label;
+  }
+
+  &__input {
+    @extend %input;
+
+    height: 2.75rem;
+  }
+
+  &__reset {
+    @include respond-to("desktop") {
+      justify-self: start;
+    }
+  }
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  &__label {
+    @extend %label;
+  }
+
+  &__row {
+    display: flex;
+    gap: $space-2;
+  }
+
+  &__input {
+    @extend %input;
+
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+
+  &__input {
+    @extend %visually-hidden;
+  }
+
+  &__label {
+    @extend %surface;
+
+    padding: $space-1 $space-4;
+    border-radius: 2rem;
+    font-size: $step-xs;
+  }
+
+  &:hover &__label {
+    border-color: $lamp;
+  }
+
+  &__input:checked + &__label {
+    border-color: $lamp;
+    background: $lamp;
+    color: $card;
+  }
+
+  &__input:focus-visible + &__label {
+    @include focus-ring($page);
+  }
+}

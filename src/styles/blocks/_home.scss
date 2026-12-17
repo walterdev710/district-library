@@ -1,0 +1,183 @@
+// Home page.
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: $space-7;
+
+  &__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: $space-6;
+    align-items: end;
+
+    @include respond-to("tablet") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__welcome {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__title {
+    max-width: 14ch;
+    font-size: $step-5;
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+
+    &:focus,
+    &:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+
+    @include respond-to("phone") {
+      font-size: $step-4;
+    }
+  }
+
+  &__lede {
+    max-width: 38rem;
+    color: $ink-soft;
+    font-size: $step-1;
+  }
+
+  &__search {
+    max-width: 32rem;
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: $space-7;
+
+    @include respond-to("tablet") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__heading {
+    margin-bottom: $space-4;
+    font-size: $step-2;
+    font-weight: 500;
+  }
+
+  &__more {
+    display: inline-block;
+    margin-top: $space-3;
+  }
+}
+
+.today {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding-left: $space-5;
+  border-left: 3px solid $lamp;
+
+  &__status {
+    font-size: $step-1;
+    font-weight: 600;
+
+    &--closed {
+      color: $ink-soft;
+    }
+  }
+}
+
+.facts {
+  @extend %list-reset;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid $line;
+
+  @include respond-to("tablet") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    padding: $space-4;
+
+    & + & {
+      border-left: 1px solid $line;
+    }
+
+    @include respond-to("tablet") {
+      &:nth-child(odd) {
+        border-left: 0;
+      }
+    }
+  }
+
+  &__value {
+    font-size: $step-3;
+    font-variant-numeric: lining-nums;
+  }
+
+  &__label {
+    color: $ink-soft;
+    font-size: $step-xs;
+  }
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(css-min(100%, 12rem), 1fr));
+  gap: $space-4;
+
+  &__item {
+    @extend %surface;
+
+    padding: $space-4;
+  }
+
+  &__title {
+    margin-bottom: $space-2;
+    font-size: $step-1;
+  }
+
+  &__text {
+    color: $ink-soft;
+  }
+}
+
+.due-list {
+  @extend %list-reset;
+
+  border-top: 1px solid $line;
+
+  &__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 $space-4;
+    padding-block: $space-3;
+    border-bottom: 1px solid $line;
+  }
+
+  &__title {
+    font-weight: 600;
+  }
+
+  &__author {
+    grid-row: 2;
+    color: $ink-soft;
+    font-size: $step-xs;
+  }
+
+  &__date {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    align-self: center;
+    color: $stamp;
+    font-family: $typed;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
