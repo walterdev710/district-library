@@ -28,7 +28,8 @@ describe('contacts page', () => {
 
   test('shows the map with the marker, the address and the opening hours', () => {
     const { ctx } = setup();
-    expect(ctx.view.querySelector('.map__frame').getAttribute('src')).toContain('marker=54.4589,-3.0245');
+    expect(ctx.view.querySelector('.map__tile').getAttribute('src')).toMatch(/^https:\/\/tile\.openstreetmap\.org\/16\//);
+    expect(ctx.view.querySelector('.map__marker')).not.toBeNull();
     expect(ctx.view.querySelector('.contacts__address').textContent).toContain('14 Orchard Row');
     expect(ctx.view.querySelector('a[href^="tel:"]').getAttribute('href')).toBe('tel:+15550142290');
     expect(ctx.view.querySelector('.hours')).not.toBeNull();

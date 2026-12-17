@@ -29,8 +29,10 @@
     line-height: 1.02;
     letter-spacing: -0.015em;
 
-    &:focus {
+    &:focus,
+    &:focus-visible {
       outline: none;
+      box-shadow: none;
     }
 
     @include respond-to("phone") {

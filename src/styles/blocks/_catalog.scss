@@ -146,6 +146,13 @@
     gap: $space-2;
   }
 
+  // On phones the step buttons show only their arrows; the word stays for screen readers.
+  &__word {
+    @include respond-to("phone") {
+      @include visually-hidden;
+    }
+  }
+
   &__item--gap {
     padding-inline: $space-1;
     color: $ink-soft;

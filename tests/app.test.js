@@ -99,8 +99,10 @@ describe('startApp', () => {
   test('follows links and shows the 404 page for unknown addresses', async () => {
     await boot();
     expect($('[data-view] h1').textContent).toBe('Larch Hill District Library');
+    expect(document.activeElement).toBe(document.body); // first load: focus stays put
     await go('#/contacts');
     expect($('[data-view] h1').textContent).toBe('Contacts');
+    expect(document.activeElement).toBe($('[data-view] h1'));
     await go('#/missing');
     expect($('[data-view] h1').textContent).toBe('Page not found');
   });
@@ -115,6 +117,12 @@ describe('startApp', () => {
     click($('[data-retry]'));
     await flush();
     expect($('[data-view] h1').textContent).toBe('Gallery');
+  });
+
+  test('a failed load after following a link also shows the error state', async () => {
+    await boot({ api: fakeApi({ getGallery: () => Promise.reject(new Error('bug')) }) });
+    await go('#/gallery');
+    expect($('.state--error .state__title').textContent).toBe('Something went wrong');
   });
 
   test('an answer for a page the reader has left is ignored', async () => {

@@ -20,6 +20,10 @@
 
   // The content block: stretches over all the space left and scrolls.
   &__body {
+    // Containing block for absolutely positioned children (visually hidden
+    // text), so they scroll and clip with the content instead of making the
+    // whole document taller.
+    position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;

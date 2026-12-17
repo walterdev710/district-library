@@ -149,6 +149,12 @@
     display: flex;
     align-items: center;
     gap: $space-3;
+
+    // Low slider: keep the controls clear of the Next arrow.
+    @include short-screen {
+      right: 3.5rem;
+      bottom: $space-1;
+    }
   }
 
   &__dots {

@@ -48,13 +48,13 @@ export function paginationHTML({ page, pages }, label) {
       <ul class="pagination__list">
         <li class="pagination__item">
           <button class="pagination__button pagination__button--step" type="button" data-page="${page - 1}" ${page === 1 ? 'disabled' : ''}>
-            <span aria-hidden="true">‹</span> Previous
+            <span aria-hidden="true">‹</span> <span class="pagination__word">Previous</span>
           </button>
         </li>
         ${numbers}
         <li class="pagination__item">
           <button class="pagination__button pagination__button--step" type="button" data-page="${page + 1}" ${page === pages ? 'disabled' : ''}>
-            Next <span aria-hidden="true">›</span>
+            <span class="pagination__word">Next</span> <span aria-hidden="true">›</span>
           </button>
         </li>
       </ul>

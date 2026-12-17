@@ -161,6 +161,10 @@ export function startApp({ doc, win, api, storage }) {
       showErrorState(view, error, () => router.reload());
     }
     view.removeAttribute('aria-busy');
+    // After a link was followed, focus goes to the new page heading: screen
+    // readers announce it, and an open submenu closes.
+    const title = view.querySelector('[data-view-title]');
+    if (title && id > 1) title.focus({ preventScroll: true });
   }
 
   doc.querySelector('[data-skip-link]').addEventListener('click', (event) => {

@@ -3,7 +3,9 @@ import { openModal, closeModal, bindModalClose } from '../../src/js/components/m
 import { breadcrumbsHTML, renderBreadcrumbs } from '../../src/js/components/breadcrumbs.js';
 import { viewHeadHTML } from '../../src/js/components/view-head.js';
 import { hoursTableHTML } from '../../src/js/components/hours-table.js';
-import { bbox, mapEmbedUrl, mapLinkUrl, mapHTML } from '../../src/js/components/map.js';
+import {
+  ZOOM, project, tileUrl, tilesFor, tilesHTML, mapLinkUrl, mapHTML, initMap,
+} from '../../src/js/components/map.js';
 import { bookCardHTML } from '../../src/js/components/book-card.js';
 import { lightboxCaptionHTML, initLightbox } from '../../src/js/components/lightbox.js';
 import { click, data } from '../helpers.js';
@@ -97,23 +99,66 @@ describe('hoursTableHTML', () => {
 describe('map', () => {
   const location = { lat: 54.4589, lng: -3.0245, zoom: 16 };
 
-  test('bbox spans the point', () => {
-    const [west, south, east, north] = bbox(location).split(',').map(Number);
-    expect(west).toBeLessThan(location.lng);
-    expect(east).toBeGreaterThan(location.lng);
-    expect(south).toBeLessThan(location.lat);
-    expect(north).toBeGreaterThan(location.lat);
+  test('project: Web Mercator world pixels', () => {
+    expect(project({ lat: 0, lng: 0 }, 0)).toEqual({ x: 128, y: 128 });
+    const p = project(location, 16);
+    expect(Math.floor(p.x / 256)).toBe(32217);
+    expect(Math.floor(p.y / 256)).toBe(20899);
   });
 
-  test('embed URL has the marker; link URL has the zoom', () => {
-    expect(mapEmbedUrl(location)).toMatch(/^https:\/\/www\.openstreetmap\.org\/export\/embed\.html\?bbox=.*&marker=54\.4589,-3\.0245$/);
+  test('tileUrl', () => {
+    expect(tileUrl(16, 1, 2)).toBe('https://tile.openstreetmap.org/16/1/2.png');
+  });
+
+  test('tilesFor covers the area around the point, which is inside one tile', () => {
+    const tiles = tilesFor(location, 16);
+    expect(tiles.length).toBeGreaterThan(12);
+    const home = tiles.filter((t) => t.dx <= 0 && t.dx > -256 && t.dy <= 0 && t.dy > -256);
+    expect(home).toHaveLength(1);
+    expect(home[0].url).toBe(tileUrl(16, 32217, 20899));
+  });
+
+  test('tilesHTML places each tile from the centre of the frame', () => {
+    expect(tilesHTML(location, 16)).toMatch(/style="left: calc\(50% \+ -?\d+px\); top: calc\(50% \+ -?\d+px\)"/);
+  });
+
+  test('mapLinkUrl', () => {
     expect(mapLinkUrl(location)).toBe('https://www.openstreetmap.org/?mlat=54.4589&mlon=-3.0245#map=16/54.4589/-3.0245');
   });
 
-  test('mapHTML is an iframe with a title and a link', () => {
+  test('mapHTML has a labelled map, a marker, zoom buttons and the attribution', () => {
     document.body.innerHTML = mapHTML(location, 'Map of the library');
-    expect(document.querySelector('iframe').title).toBe('Map of the library');
-    expect(document.querySelector('.map__link').href).toBe(mapLinkUrl(location));
+    expect(document.querySelector('[role="img"]').getAttribute('aria-label')).toBe('Map of the library');
+    expect(document.querySelector('.map__marker')).not.toBeNull();
+    expect(document.querySelectorAll('[data-zoom]')).toHaveLength(2);
+    expect(document.querySelector('.map__caption').textContent).toContain('OpenStreetMap');
+  });
+
+  test('zoom buttons change the tiles and stop at the limits', () => {
+    document.body.innerHTML = mapHTML(location, 'Map');
+    const figure = document.querySelector('.map');
+    const map = initMap(figure, location);
+    const [zoomIn, zoomOut] = figure.querySelectorAll('[data-zoom]');
+    click(zoomIn);
+    expect(map.zoom).toBe(17);
+    expect(figure.querySelector('.map__tile').getAttribute('src')).toMatch(/\/17\//);
+    click(zoomIn);
+    expect(map.zoom).toBe(ZOOM.max);
+    expect(zoomIn.disabled).toBe(true);
+    map.setZoom(1);
+    expect(map.zoom).toBe(ZOOM.min);
+    expect(zoomOut.disabled).toBe(true);
+    click(zoomOut);
+    expect(map.zoom).toBe(ZOOM.min);
+  });
+
+  test('a tile that fails to load shows a message', () => {
+    document.body.innerHTML = mapHTML(location, 'Map');
+    const figure = document.querySelector('.map');
+    initMap(figure, location);
+    expect(figure.querySelector('[data-map-error]').hidden).toBe(true);
+    figure.querySelector('.map__tile').dispatchEvent(new Event('error'));
+    expect(figure.querySelector('[data-map-error]').hidden).toBe(false);
   });
 });
 

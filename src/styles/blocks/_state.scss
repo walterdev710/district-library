@@ -43,8 +43,11 @@
     font-size: $step-4;
     font-weight: 500;
 
-    &:focus {
+    // Focused by script after a page change; no ring needed on a heading.
+    &:focus,
+    &:focus-visible {
       outline: none;
+      box-shadow: none;
     }
 
     @include respond-to("phone") {

@@ -4,7 +4,7 @@
 import { escapeHTML, readForm, showFieldErrors } from '../core/dom.js';
 import { viewHeadHTML } from '../components/view-head.js';
 import { hoursTableHTML } from '../components/hours-table.js';
-import { mapHTML } from '../components/map.js';
+import { mapHTML, initMap } from '../components/map.js';
 import { validateMessage } from '../services/messages.js';
 
 const FIELDS = ['name', 'email', 'topic', 'message'];
@@ -60,6 +60,7 @@ export function renderContacts(ctx, { contacts, library }) {
       </section>
     </div>`;
 
+  initMap(ctx.view.querySelector('.map'), contacts.location);
   const form = ctx.view.querySelector('[data-contact-form]');
   const done = form.querySelector('[data-form-done]');
 
